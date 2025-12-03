@@ -14,30 +14,135 @@ NEON_PALETTE = ['#00FF00', '#FF00FF', '#00FFFF', '#FFFF00', '#FF00AA', '#AA00FF'
 st.markdown("""
     <style>
     .stApp {background-color: #232428 !important;color: #FFFFFF !important;}
-    .block-container {padding-top: 2.3rem !important;padding-bottom: 1rem !important;padding-left: 10px !important;padding-right: 10px !important;max-width: 100% !important;}
-    section[data-testid="stSidebar"] {width: 20vw !important;min-width: 280px !important;background-color: #2b2d31 !important;}
-    section[data-testid="stSidebar"] .block-container {padding-top: 0rem !important; padding-left: 0.75rem !important; padding-right: 0.75rem !important; padding-bottom: 1rem !important; gap: 0rem !important;}
+    
+    .block-container {
+        padding-top: 2.3rem !important;
+        padding-bottom: 1rem !important;padding-left: 10px !important;
+        padding-right: 10px !important;max-width: 100% !important;
+    }
+    
+    section[data-testid="stSidebar"] {
+        width: 20vw !important;min-width: 280px !important;
+        background-color: #2b2d31 !important;
+        }
+    
+    section[data-testid="stSidebar"] .block-container {
+        padding-top: 0rem !important; padding-left: 0.75rem !important; 
+        padding-right: 0.75rem !important; 
+        padding-bottom: 1rem !important; 
+        gap: 0rem !important;
+        }
+        
     [data-testid="stSidebar"] [data-testid="stVerticalBlock"] > div {gap: 0.5rem !important;}
-    section[data-testid="stSidebar"] h1 {font-size: 18px !important; font-weight: 700 !important; color: #f2f3f5 !important; margin-bottom: 2px !important; margin-top: -10px !important; padding-bottom: 0px !important; line-height: 1.2 !important;}
-    section[data-testid="stSidebar"] h3, section[data-testid="stSidebar"] .stMarkdown h3 {font-size: 13px !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: 0.5px; color: #b5bac1 !important; margin-top: 16px !important; margin-bottom: 6px !important; padding: 0px !important; line-height: 1.2 !important;}
-    h5 {color: #00FFFF !important; font-weight: 600 !important; letter-spacing: 1px !important;}
-    section[data-testid="stSidebar"] label {font-size: 14px !important; font-weight: 500 !important; color: #dbdee1 !important; margin-bottom: 4px !important; height: auto !important; min-height: auto !important;}
-    section[data-testid="stSidebar"] input {font-size: 14px !important; color: #f2f3f5 !important; padding-left: 8px !important;}
-    div[data-baseweb="input"] {background-color: #1e1f22 !important; border: 1px solid #1e1f22 !important; border-radius: 4px !important; height: 38px !important; min-height: 38px !important;}
+    
+    section[data-testid="stSidebar"] h1 {
+        font-size: 18px !important; 
+        font-weight: 700 !important; 
+        color: #f2f3f5 !important; 
+        margin-bottom: 2px !important; 
+        margin-top: -10px !important; 
+        padding-bottom: 0px !important; 
+        line-height: 1.2 !important;}
+        
+    section[data-testid="stSidebar"] h3, section[data-testid="stSidebar"] .stMarkdown h3 {
+        font-size: 13px !important; 
+        font-weight: 600 !important; 
+        text-transform: uppercase; 
+        letter-spacing: 0.5px; color: #b5bac1 !important; 
+        margin-top: 16px !important; margin-bottom: 6px !important; 
+        padding: 0px !important; 
+        line-height: 1.2 !important;}
+        
+    h5 {
+        color: #00FFFF !important; 
+        font-weight: 600 !important; 
+        letter-spacing: 1px !important;}
+        
+    section[data-testid="stSidebar"] label {
+        font-size: 14px !important; 
+        font-weight: 500 !important; 
+        color: #dbdee1 !important; 
+        margin-bottom: 4px !important; 
+        height: auto !important; 
+        min-height: auto !important;}
+        
+    section[data-testid="stSidebar"] input {
+        font-size: 14px !important; 
+        color: #f2f3f5 !important; 
+        padding-left: 8px !important;}
+    
+    div[data-baseweb="input"] {
+        background-color: #1e1f22 !important; 
+        border: 1px solid #1e1f22 !important; 
+        border-radius: 4px !important; 
+        height: 38px !important; 
+        min-height: 38px !important;}
+        
     div[data-baseweb="input"] input {padding: 8px 0px !important;}
     div[data-baseweb="input"]:focus-within {border: 1px solid #5865F2 !important;}
     .stTextInput, .stNumberInput {margin-bottom: 0px !important;}
-    div.stButton > button {background-color: #5865F2 !important; color: white !important; border: none !important; border-radius: 4px !important; height: 38px !important; min-height: 38px !important; font-size: 14px !important; font-weight: 600 !important; line-height: 38px !important; width: 100% !important; padding: 0px !important;}
+   
+    div.stButton > button {
+        background-color: #5865F2 !important; 
+        color: white !important; 
+        border: none !important; 
+        border-radius: 4px !important; 
+        height: 38px !important; min-height: 38px !important; 
+        font-size: 14px !important; 
+        font-weight: 600 !important; 
+        line-height: 38px !important; 
+        width: 100% !important; 
+        padding: 0px !important;}
+        
     div.stButton > button:hover {background-color: #4752c4 !important;}
-    .created-by-label {font-size: 10px !important; font-weight: 700 !important; color: #23a559 !important; margin-bottom: 0px !important; line-height: 1.2 !important;}
-    .created-by-link {display: flex; align-items: center; background-color: #1e1f22; padding: 4px 8px; border-radius: 4px; text-decoration: none; color: #f2f3f5 !important; font-size: 11px; font-weight: 500; margin-bottom: 8px; height: 28px;}
+    
+    .created-by-label {
+        font-size: 10px !important; 
+        font-weight: 700 !important; 
+        color: #23a559 !important; 
+        margin-bottom: 0px !important; 
+        line-height: 1.2 !important;}
+    
+    .created-by-link {
+        display: flex; 
+        align-items: center; 
+        background-color: #1e1f22; 
+        padding: 4px 8px; 
+        border-radius: 4px; 
+        text-decoration: none; 
+        color: #f2f3f5 !important; 
+        font-size: 11px; 
+        font-weight: 500; 
+        margin-bottom: 8px; 
+        height: 28px;}
+        
     .created-by-link:hover {background-color: #2b2d31; border: 1px solid #5865F2;}
     .linkedin-icon {color: #0077b5; margin-right: 6px; font-weight: bold; font-size: 12px;}
     [data-testid="stSidebar"] [data-testid="stDataFrame"] {font-size: 10px !important;}
     section[data-testid="stSidebar"] hr {margin-top: 10px !important; margin-bottom: 10px !important;}
-    div[data-testid="stMetric"] {background-color: #2b2d31 !important; padding: 10px; border-radius: 8px; border: 1px solid #3f4147; box-shadow: 0 2px 5px rgba(0,0,0,0.3); min-height: 100px;}
-    div[data-testid="stMetric"] label {color: #b9bbbe !important; font-size: 13px !important; white-space: normal !important; overflow: visible !important; height: auto !important; min-height: 30px !important; line-height: 1.2 !important;}
-    div[data-testid="stMetric"] div[data-testid="stMetricValue"] {color: #00ff00 !important; text-shadow: 0 0 5px rgba(0, 255, 0, 0.3); font-size: 22px !important; font-weight: 700 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;}
+    
+    div[data-testid="stMetric"] {
+        background-color: #2b2d31 !important; 
+        padding: 10px; 
+        border-radius: 8px; 
+        border: 1px solid #3f4147; 
+        box-shadow: 0 2px 5px rgba(0,0,0,0.3); 
+        min-height: 100px;}
+    
+    div[data-testid="stMetric"] label {color: #b9bbbe !important; 
+        font-size: 13px !important; 
+        white-space: normal !important; 
+        overflow: visible !important; 
+        height: auto !important; 
+        min-height: 30px !important; 
+        line-height: 1.2 !important;}
+    
+    div[data-testid="stMetric"] div[data-testid="stMetricValue"] {color: #00ff00 !important; 
+        text-shadow: 0 0 5px rgba(0, 255, 0, 0.3); 
+        font-size: 22px !important; font-weight: 700 !important; 
+        white-space: nowrap !important; 
+        overflow: hidden !important; 
+        text-overflow: ellipsis !important;}
     </style>
     """, unsafe_allow_html=True)
 
